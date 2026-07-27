@@ -10,48 +10,48 @@ public class ATM {
     }
 
     public void start() {
-        System.out.println("=== ATM মেশিনে স্বাগতম ===");
-        System.out.print("আপনার ৪ ডিজিটের PIN নম্বর দিন: ");
+        System.out.println("=== Welcome to the ATM ===");
+        System.out.print("Enter your 4-digit PIN.: ");
         String enteredPin = scanner.next();
 
         if (!userAccount.validatePin(enteredPin)) {
-            System.out.println("❌ ভুল PIN! আবার চেষ্টা করুন।");
+            System.out.println("❌ Incorrect PIN! Please try again.");
             return;
         }
 
-        System.out.println("\nপিন সফলভাবে যাচাই করা হয়েছে!");
+        System.out.println("\nPIN successfully verified!");
 
         boolean exit = false;
         while (!exit) {
             System.out.println("\n-----------------------------");
-            System.out.println("১. ব্যালেন্স চেক (Check Balance)");
-            System.out.println("২. টাকা জমা (Deposit)");
-            System.out.println("৩. টাকা উত্তোলন (Withdraw)");
-            System.out.println("৪. বের হয়ে যান (Exit)");
-            System.out.print("আপনার পছন্দ নির্বাচন করুন (১-৪): ");
+            System.out.println("1.Check Balance");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.println("4. Exit");
+            System.out.print("Select your choice (1-4): ");
 
             int choice = scanner.nextInt();
 
             switch (choice) {
                 case 1:
-                    System.out.println("আপনার বর্তমান ব্যালেন্স: " + userAccount.getBalance() + " টাকা");
+                    System.out.println("Your current balance: " + userAccount.getBalance() + " Money");
                     break;
                 case 2:
-                    System.out.print("জমা দেওয়ার পরিমাণ লিখুন: ");
+                    System.out.print("Enter the deposit amount:");
                     double depositAmount = scanner.nextDouble();
                     userAccount.deposit(depositAmount);
                     break;
                 case 3:
-                    System.out.print("উত্তোলনের পরিমাণ লিখুন: ");
+                    System.out.print("Enter the withdrawal amount: ");
                     double withdrawAmount = scanner.nextDouble();
                     userAccount.withdraw(withdrawAmount);
                     break;
                 case 4:
-                    System.out.println("আমাদের ATM সেবা ব্যবহার করার জন্য ধন্যবাদ!");
+                    System.out.println("Thank you for using our ATM service!");
                     exit = true;
                     break;
                 default:
-                    System.out.println("❌ ভুল অপশন! অনুগ্রহ করে ১ থেকে ৪ এর মধ্যে বেছে নিন।");
+                    System.out.println("❌ Invalid option! Please choose between 1 and 4.");
             }
         }
     }
