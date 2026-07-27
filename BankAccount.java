@@ -20,19 +20,19 @@ public class BankAccount {
     public void deposit(double amount) {
         if (amount > 0) {
             balance += amount;
-            System.out.println("✅ " + amount + " টাকা সফলভাবে জমা হয়েছে।");
+            System.out.println("✅ " + amount + " The money has been successfully deposited.");
         } else {
-            System.out.println("❌ সঠিক পরিমাণ টাকা লিখুন।");
+            System.out.println("❌ Enter the correct amount of money.");
         }
     }
 
     public boolean withdraw(double amount) {
         if (amount > 0 && amount <= balance) {
             balance -= amount;
-            System.out.println("✅ " + amount + " টাকা উত্তোলন সফল হয়েছে।");
+            System.out.println("✅ " + amount + "Money withdrawal successful.");
             return true;
         } else {
-            System.out.println("❌ পর্যাপ্ত ব্যালেন্স নেই বা ভুল ইনপুট দিয়েছেন!");
+            System.out.println("❌ Insufficient balance or incorrect input!");
             return false;
         }
     }
